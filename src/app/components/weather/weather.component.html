@@ -1,0 +1,118 @@
+<div class="container mt-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+      <p-card header="Weather Dashboard">
+
+        <div class="mb-3">
+
+          <input
+            pInputText
+            class="form-control"
+            placeholder="Enter City"
+            [(ngModel)]="city"
+          />
+
+        </div>
+
+        <button
+          pButton
+          type="button"
+          label="Search"
+          class="w-100"
+          (click)="searchWeather()">
+        </button>
+
+      </p-card>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Loading Spinner -->
+
+<div class="text-center mt-4" *ngIf="loading">
+  <p-progressSpinner></p-progressSpinner>
+</div>
+
+
+<!-- Error Message -->
+
+<div class="container mt-4" *ngIf="errorMessage">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+      <p-card>
+        <p class="text-danger">{{ errorMessage }}</p>
+      </p-card>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Weather Data -->
+<div class="container mt-4" *ngIf="weatherData">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+      <p-card>
+
+        <div class="text-center">
+
+          <h3>{{weatherData.name}}</h3>
+
+          <img
+            [src]="'https://openweathermap.org/img/wn/' + weatherData.weather[0].icon + '@4x.png'"
+          />
+
+          <h2 class="mt-2">
+            {{weatherData.main.temp}} °C
+          </h2>
+
+          <p class="text-muted">
+            {{weatherData.weather[0].description}}
+          </p>
+
+        </div>
+
+        <div class="row text-center mt-4">
+
+          <div class="col-4">
+            <i class="pi pi-cloud"></i>
+            <p><b>Humidity</b></p>
+            <p>{{weatherData.main.humidity}} %</p>
+          </div>
+
+          <div class="col-4">
+            <i class="pi pi-send"></i>
+            <p><b>Wind</b></p>
+            <p>{{weatherData.wind.speed}} m/s</p>
+          </div>
+
+          <div class="col-4">
+            <i class="pi pi-chart-bar"></i>
+            <p><b>Pressure</b></p>
+            <p>{{weatherData.main.pressure}} hPa</p>
+          </div>
+
+        </div>
+
+      </p-card>
+
+    </div>
+
+  </div>
+
+</div>
